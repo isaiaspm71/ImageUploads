@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ImageUploads
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void image_UploadsBindingNavigatorSaveItem_Click(object sender, EventArgs e)
+        {
+            this.Validate();
+            this.image_UploadsBindingSource.EndEdit();
+            this.tableAdapterManager.UpdateAll(this.myImages);
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            // TODO: esta línea de código carga datos en la tabla 'myImages.Image_Uploads' Puede moverla o quitarla según sea necesario.
+            this.image_UploadsTableAdapter.Fill(this.myImages.Image_Uploads);
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFd = new OpenFileDialog();
+            openFd.Filter = "Images only. | *.jpg; *.jpeg; *.png; *.gif;";
+
+            DialogResult dr = openFd.ShowDialog();
+
+            imgPictureBox.Image = Image.FromFile(openFd.FileName);
+
+            imgpathLabel1.Text = openFd.FileName;
+
+        }
+    }
+}
